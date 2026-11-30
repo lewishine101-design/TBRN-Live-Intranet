@@ -1,4 +1,4 @@
-/* December dashboard presentation only. No application or data styles outside Home. */
+/* December presentation across all Hub workspaces. No data or access changes. */
 body.tbrn-modern-hub.tbrn-december-theme{background:#062b32}
 body.tbrn-modern-hub.tbrn-december-theme .shell{background:#062b32}
 body.tbrn-modern-hub.tbrn-december-theme .main{background:radial-gradient(ellipse at 55% 15%,#15434a 0%,#06282f 66%,#163e46 100%);position:relative}
@@ -43,3 +43,30 @@ body.tbrn-modern-hub.tbrn-december-theme #home{position:relative}
 /* Rich, rounded snow is deliberately kept outside card hit areas. */
 body.tbrn-modern-hub.tbrn-december-theme #categories .catcard::before{border-radius:15px 15px 0 0}
 body.tbrn-modern-hub.tbrn-december-theme #rollingHero::after{height:64px;top:-29px}
+
+
+/* Workspaces retain their original usable width and all semantic status colours. */
+body.tbrn-modern-hub.tbrn-december-theme:not(.tbrn-december-home) .content{padding-inline:34px}
+body.tbrn-modern-hub.tbrn-december-theme :is(.pagehead,#categoryDocs .doccard,#searchView .result,.admin-card,.admin-locked){
+ position:relative;background:#f7f3ed;border-color:#e9e4da;color:#162a26;box-shadow:0 12px 28px #001c2455
+}
+body.tbrn-modern-hub.tbrn-december-theme :is(.pagehead,#categoryDocs .doccard,#searchView .result,.admin-card,.admin-locked)::before{
+ content:"";position:absolute;left:2px;right:2px;top:-7px;height:16px;pointer-events:none;z-index:2;
+ background:url("assets/december/snow-cap-v2.svg") center/100% 100% no-repeat;
+ border-radius:15px 15px 0 0;filter:drop-shadow(0 2px 3px #263e4433)
+}
+body.tbrn-modern-hub.tbrn-december-theme :is(.pagehead .bigicon,#categoryDocs .cat-icon){
+ color:#8b462c;background:linear-gradient(145deg,#fff3df,#ffe1b9);border-color:#edc28c
+}
+body.tbrn-modern-hub.tbrn-december-theme :is(#categoryDocs .doccard,#searchView .result):hover{
+ background:#fffaf2;border-color:#e6ad62;box-shadow:0 12px 30px #001b2477
+}
+body.tbrn-modern-hub.tbrn-december-theme .workspace{border-color:#e9e4da;box-shadow:0 12px 28px #001c2455}
+body.tbrn-modern-hub.tbrn-december-theme .workspace-bar{background:#f3eadb;border-bottom-color:#ddc6a0}
+@media(max-width:760px){body.tbrn-modern-hub.tbrn-december-theme:not(.tbrn-december-home) .content{padding-inline:15px}}
+@media print{
+ body.tbrn-modern-hub.tbrn-december-theme .main::before,body.tbrn-modern-hub.tbrn-december-theme .main::after,
+ body.tbrn-modern-hub.tbrn-december-theme :is(.pagehead,#categoryDocs .doccard,#searchView .result,.admin-card,.admin-locked)::before,
+ .tbrn-december-snow,.tbrn-december-catcher,.tbrn-december-grinch,.tbrn-december-message{display:none!important}
+ body.tbrn-modern-hub.tbrn-december-theme .shell,body.tbrn-modern-hub.tbrn-december-theme .main{background:#fff!important}
+}

@@ -1,9 +1,9 @@
-/* Isolated Home-only December presentation. No shared-data, storage or access writes. */
+/* Isolated all-workspace December presentation. No shared-data, storage or access writes. */
 (function(){
 'use strict';
 if(document.querySelector('.tbrn-december-snow'))return;
 if(!document.querySelector('link[href*="hub-december.css"]')){
- const link=document.createElement('link');link.rel='stylesheet';link.href='hub-december.css?v=20261130-3';document.head.appendChild(link);
+ const link=document.createElement('link');link.rel='stylesheet';link.href='hub-december.css?v=20261130-4';document.head.appendChild(link);
 }
 const snow=document.createElement('div');snow.className='tbrn-december-snow';snow.setAttribute('aria-hidden','true');snow.hidden=true;
 for(let i=0;i<38;i++){const f=document.createElement('i');f.style.setProperty('--x',((i*37)%100)+'%');f.style.setProperty('--size',(2+i%3)+'px');f.style.setProperty('--alpha',(.3+(i%6)*.1).toFixed(2));f.style.setProperty('--time',(10+i%9)+'s');f.style.setProperty('--delay',(-i*1.17)+'s');f.style.setProperty('--drift',((i%7-3)*18)+'px');snow.appendChild(f);}
@@ -19,12 +19,14 @@ document.body.append(snow,catcher,message);
 function sync(){
  queued=false;
  const home=document.getElementById('home'),welcome=document.getElementById('tbrnWelcome');
- const visible=!!home&&!home.classList.contains('hidden')&&getComputedStyle(home).display!=='none'&&!welcome;
- document.body.classList.toggle('tbrn-december-theme',visible);
- if(snow.hidden===visible)snow.hidden=!visible;
- if(catcher.hidden===visible)catcher.hidden=!visible;
- if(grinch.hidden===visible)grinch.hidden=!visible;
- if(!visible){message.hidden=true;return;}
+ const active=!!document.querySelector('.shell')&&!welcome;
+ const homeVisible=active&&!!home&&!home.classList.contains('hidden')&&getComputedStyle(home).display!=='none';
+ document.body.classList.toggle('tbrn-december-theme',active);
+ document.body.classList.toggle('tbrn-december-home',homeVisible);
+ if(snow.hidden===active)snow.hidden=!active;
+ if(catcher.hidden===homeVisible)catcher.hidden=!homeVisible;
+ if(grinch.hidden===homeVisible)grinch.hidden=!homeVisible;
+ if(!homeVisible){message.hidden=true;return;}
  if(grinch.parentNode!==home)home.append(grinch);
 }
 function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
