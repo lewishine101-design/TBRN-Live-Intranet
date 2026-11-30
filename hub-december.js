@@ -3,7 +3,7 @@
 'use strict';
 if(document.querySelector('.tbrn-december-snow'))return;
 if(!document.querySelector('link[href*="hub-december.css"]')){
- const link=document.createElement('link');link.rel='stylesheet';link.href='hub-december.css?v=20261130-2';document.head.appendChild(link);
+ const link=document.createElement('link');link.rel='stylesheet';link.href='hub-december.css?v=20261130-3';document.head.appendChild(link);
 }
 const snow=document.createElement('div');snow.className='tbrn-december-snow';snow.setAttribute('aria-hidden','true');snow.hidden=true;
 for(let i=0;i<38;i++){const f=document.createElement('i');f.style.setProperty('--x',((i*37)%100)+'%');f.style.setProperty('--size',(2+i%3)+'px');f.style.setProperty('--alpha',(.3+(i%6)*.1).toFixed(2));f.style.setProperty('--time',(10+i%9)+'s');f.style.setProperty('--delay',(-i*1.17)+'s');f.style.setProperty('--drift',((i%7-3)*18)+'px');snow.appendChild(f);}
@@ -14,7 +14,7 @@ const message=document.createElement('div');message.className='tbrn-december-mes
 let timer,count=0,queued=false;
 function say(text){message.textContent=text;message.hidden=false;clearTimeout(timer);timer=setTimeout(()=>{message.hidden=true},4200);}
 catcher.addEventListener('click',()=>{say('Find the Grinch peeking around the operational cards!');grinch.focus({preventScroll:true});});
-grinch.addEventListener('click',e=>{e.stopPropagation();count++;catcher.textContent='✦ Grinch Catcher · '+count;say('You caught me! Christmas is safe… for now.');grinch.style.top=(count%2?'53%':'310px');});
+grinch.addEventListener('click',e=>{e.stopPropagation();count++;catcher.textContent='✦ Grinch Catcher · '+count;say('You caught me! Christmas is safe… for now.');grinch.style.top=(count%2?'53%':'235px');});
 document.body.append(snow,catcher,message);
 function sync(){
  queued=false;
