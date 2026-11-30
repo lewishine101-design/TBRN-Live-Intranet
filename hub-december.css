@@ -78,3 +78,12 @@ body.tbrn-modern-hub.tbrn-december-theme #categories .catcard.tbrn-grinch-anchor
 body.tbrn-modern-hub.tbrn-december-theme #categories .catcard.tbrn-grinch-anchor > .tbrn-december-grinch{top:50%;left:100%;right:auto;transform:translate(-50%,-50%)}
 
 /* Occlude the hat and body at the card edge; only the gripping hand overlaps the card. */
+
+
+/* Festive quips appear as a readable, non-blocking pop-up. */
+.tbrn-december-message.is-grinch-remark{
+ left:50%;bottom:28px;transform:translateX(-50%);width:min(430px,calc(100vw - 32px));max-width:none;
+ padding:16px 20px;border:2px solid #d9b878;background:linear-gradient(135deg,#651421,#8b2632);
+ color:#fff9e9;box-shadow:0 12px 35px #00151c88;font:700 14px/1.55 system-ui,sans-serif;
+ text-align:center;pointer-events:none;border-radius:15px;
+}

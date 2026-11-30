@@ -2,9 +2,10 @@
 (function(){
 'use strict';
 if(document.querySelector('.tbrn-december-snow'))return;
-if(!document.querySelector('link[href*="hub-december.css"]')){
- const link=document.createElement('link');link.rel='stylesheet';link.href='hub-december.css?v=20261201-8';document.head.appendChild(link);
-}
+const themeHref='hub-december.css?v=20261201-9';
+let themeLink=document.querySelector('link[href*="hub-december.css"]');
+if(!themeLink){themeLink=document.createElement('link');themeLink.rel='stylesheet';themeLink.href=themeHref;document.head.appendChild(themeLink);}
+else if(!themeLink.getAttribute('href')?.includes('20261201-9'))themeLink.href=themeHref;
 const snow=document.createElement('div');snow.className='tbrn-december-snow';snow.setAttribute('aria-hidden','true');snow.hidden=true;
 for(let i=0;i<38;i++){const f=document.createElement('i');f.style.setProperty('--x',((i*37)%100)+'%');f.style.setProperty('--size',(2+i%3)+'px');f.style.setProperty('--alpha',(.3+(i%6)*.1).toFixed(2));f.style.setProperty('--time',(10+i%9)+'s');f.style.setProperty('--delay',(-i*1.17)+'s');f.style.setProperty('--drift',((i%7-3)*18)+'px');snow.appendChild(f);}
 const grinch=document.createElement('button');grinch.type='button';grinch.className='tbrn-december-grinch';grinch.setAttribute('aria-label','Catch the Christmas Grinch');grinch.title='Catch the Christmas Grinch';grinch.hidden=true;
@@ -31,9 +32,29 @@ function positionGrinch(){
 
 }
 window.addEventListener('resize',()=>schedule(),{passive:true});
-function say(text){message.textContent=text;message.hidden=false;clearTimeout(timer);timer=setTimeout(()=>{message.hidden=true},4200);}
+const bahHumbug=[
+ 'Bah, humbug! I was perfectly happy before all this festive nonsense.',
+ 'Oh joy. Another Christmas jumper. My eyes may never recover.',
+ 'If I hear one more Christmas song, I’m putting the whole Hub on hold.',
+ 'Merry Christmas? I prefer a quiet January, thanks.',
+ 'All these Christmas lights and not one properly completed claim!',
+ 'I asked for peace and quiet. You gave me tinsel. Unacceptable.',
+ 'The only thing I want wrapped this Christmas is the outstanding claims.',
+ 'Ho ho NO. Now get back to work.',
+ 'I came for the mince pies. I stayed to complain.',
+ 'Christmas spirit? I’ve submitted a variation for that.',
+ 'Let it snow? Have you seen the escape of water claims?',
+ 'Take down the decorations. I’ve already had enough cheer.',
+ 'Who authorised this much festive enthusiasm?',
+ 'I’m not on the naughty list. I’m the auditor.',
+ 'You caught me. Congratulations. Now leave me to my misery.',
+ 'Another festive day, another reason to put the kettle on.'
+];
+let lastRemark=-1;
+function nextRemark(){let n=Math.floor(Math.random()*(bahHumbug.length-(lastRemark>=0?1:0)));if(n>=lastRemark&&lastRemark>=0)n++;lastRemark=n;return bahHumbug[n];}
+function say(text,remark=false){message.textContent=remark?'🎄 THE GRINCH: “'+text+'”':text;message.classList.toggle('is-grinch-remark',remark);message.hidden=false;clearTimeout(timer);timer=setTimeout(()=>{message.hidden=true},remark?6500:4200);}
 catcher.addEventListener('click',()=>{say('Find the Grinch peeking around the operational cards!');grinch.focus({preventScroll:true});});
-grinch.addEventListener('click',e=>{e.stopPropagation();count++;catcher.textContent='✦ Grinch Catcher · '+count;say('You caught me! Christmas is safe… for now.');positionGrinch();});
+grinch.addEventListener('click',e=>{e.stopPropagation();count++;catcher.textContent='✦ Grinch Catcher · '+count;say(nextRemark(),true);positionGrinch();});
 document.body.append(snow,catcher,message);
 function sync(){
  queued=false;
