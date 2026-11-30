@@ -3,7 +3,7 @@
 'use strict';
 if(document.querySelector('.tbrn-december-snow'))return;
 if(!document.querySelector('link[href*="hub-december.css"]')){
- const link=document.createElement('link');link.rel='stylesheet';link.href='hub-december.css?v=20261130-5';document.head.appendChild(link);
+ const link=document.createElement('link');link.rel='stylesheet';link.href='hub-december.css?v=20261130-6';document.head.appendChild(link);
 }
 const snow=document.createElement('div');snow.className='tbrn-december-snow';snow.setAttribute('aria-hidden','true');snow.hidden=true;
 for(let i=0;i<38;i++){const f=document.createElement('i');f.style.setProperty('--x',((i*37)%100)+'%');f.style.setProperty('--size',(2+i%3)+'px');f.style.setProperty('--alpha',(.3+(i%6)*.1).toFixed(2));f.style.setProperty('--time',(10+i%9)+'s');f.style.setProperty('--delay',(-i*1.17)+'s');f.style.setProperty('--drift',((i%7-3)*18)+'px');snow.appendChild(f);}
@@ -19,18 +19,16 @@ function positionGrinch(){
  if(layoutObserver&&observedGrid!==grid){if(observedGrid)layoutObserver.unobserve(observedGrid);layoutObserver.observe(grid);observedGrid=grid;}
  const cards=Array.from(grid.querySelectorAll('.catcard')).filter(card=>card.getClientRects().length);
  if(!cards.length)return;
- const rects=cards.map(card=>card.getBoundingClientRect());
- // Select the right edge of the first or last actual grid row, regardless of wrapping.
- const rowTop=count%2?Math.max(...rects.map(r=>r.top)):Math.min(...rects.map(r=>r.top));
- const target=rects.filter(r=>Math.abs(r.top-rowTop)<12).reduce((best,r)=>r.right>best.right?r:best);
- const origin=home.getBoundingClientRect(),width=grinch.offsetWidth,height=grinch.offsetHeight;
- if(!width||!height)return;
- // Artwork's vertical cutout is at 50% width; the palm is at about 38%.
- const left=target.right-origin.left-width*.50;
- const top=target.top-origin.top-height*.14;
- const nextLeft=Math.round(left)+'px',nextTop=Math.round(top)+'px';
- if(grinch.style.left!==nextLeft)grinch.style.left=nextLeft;
- if(grinch.style.top!==nextTop)grinch.style.top=nextTop;
+ const rects=cards.map(card=>({card,rect:card.getBoundingClientRect()}));
+ // Pick the rightmost card in the selected row; use CSS relative to the card itself.
+ const rowTop=count%2?Math.max(...rects.map(x=>x.rect.top)):Math.min(...rects.map(x=>x.rect.top));
+ const target=rects.filter(x=>Math.abs(x.rect.top-rowTop)<12).reduce((best,x)=>x.rect.right>best.rect.right?x:best).card;
+ if(grinch.parentNode!==target){
+   grinch.parentNode?.classList.remove('tbrn-grinch-anchor');
+   target.classList.add('tbrn-grinch-anchor');
+   target.append(grinch);
+ }
+
 }
 window.addEventListener('resize',()=>schedule(),{passive:true});
 function say(text){message.textContent=text;message.hidden=false;clearTimeout(timer);timer=setTimeout(()=>{message.hidden=true},4200);}
@@ -48,7 +46,6 @@ function sync(){
  if(catcher.hidden===homeVisible)catcher.hidden=!homeVisible;
  if(grinch.hidden===homeVisible)grinch.hidden=!homeVisible;
  if(!homeVisible){message.hidden=true;return;}
- if(grinch.parentNode!==home)home.append(grinch);
  positionGrinch();
 }
 function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
