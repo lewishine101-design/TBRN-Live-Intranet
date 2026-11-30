@@ -72,7 +72,9 @@ body.tbrn-modern-hub.tbrn-december-theme .workspace-bar{background:#f3eadb;borde
 }
 
 /* Anchor the character to the real card edge, not the dashboard viewport. */
-.tbrn-december-grinch{clip-path:polygon(30% 25%,36% 12%,64% 3%,82% 13%,96% 40%,78% 49%,86% 68%,86% 92%,57% 95%,50% 82%,25% 77%,30% 65%,50% 65%,50% 30%)}
+.tbrn-december-grinch{clip-path:polygon(50% 0,100% 0,100% 100%,50% 100%,50% 82%,24% 82%,24% 63%,50% 63%)}
 
 body.tbrn-modern-hub.tbrn-december-theme #categories .catcard.tbrn-grinch-anchor{position:relative;overflow:visible;z-index:3}
 body.tbrn-modern-hub.tbrn-december-theme #categories .catcard.tbrn-grinch-anchor > .tbrn-december-grinch{top:50%;left:100%;right:auto;transform:translate(-50%,-50%)}
+
+/* Occlude the hat and body at the card edge; only the gripping hand overlaps the card. */
