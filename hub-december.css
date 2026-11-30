@@ -2,7 +2,7 @@
 body.tbrn-modern-hub.tbrn-december-theme{background:#062b32}
 body.tbrn-modern-hub.tbrn-december-theme .shell{background:#062b32}
 body.tbrn-modern-hub.tbrn-december-theme .main{background:radial-gradient(ellipse at 55% 15%,#15434a 0%,#06282f 66%,#163e46 100%);position:relative}
-body.tbrn-modern-hub.tbrn-december-theme .main::before{content:"";position:fixed;inset:80px 0 0 238px;pointer-events:none;background:url("assets/december/winter-village.webp") center bottom/100% 100% no-repeat;opacity:1}
+body.tbrn-modern-hub.tbrn-december-theme .main::before{content:"";position:fixed;inset:80px 0 0 238px;pointer-events:none;background:url("assets/december/winter-village-full.webp") center bottom/100% 100% no-repeat;opacity:1}
 body.tbrn-modern-hub.tbrn-december-theme .main::after{content:"";position:fixed;inset:0;pointer-events:none;background:transparent;opacity:0}
 body.tbrn-modern-hub.tbrn-december-theme .sidebar{background:linear-gradient(150deg,#062c33,#04242b);border-right-color:#9a865a77}
 body.tbrn-modern-hub.tbrn-december-theme .nav button.active,body.tbrn-modern-hub.tbrn-december-theme .nav button:hover{background:linear-gradient(90deg,#bd873c40,#fff1);box-shadow:inset 3px 0 #efc36c;color:#fff}

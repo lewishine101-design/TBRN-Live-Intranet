@@ -2,10 +2,10 @@
 (function(){
 'use strict';
 if(document.querySelector('.tbrn-december-snow'))return;
-const themeHref='hub-december.css?v=20261201-10';
+const themeHref='hub-december.css?v=20261201-11';
 let themeLink=document.querySelector('link[href*="hub-december.css"]');
 if(!themeLink){themeLink=document.createElement('link');themeLink.rel='stylesheet';themeLink.href=themeHref;document.head.appendChild(themeLink);}
-else if(!themeLink.getAttribute('href')?.includes('20261201-10'))themeLink.href=themeHref;
+else if(!themeLink.getAttribute('href')?.includes('20261201-11'))themeLink.href=themeHref;
 const snow=document.createElement('div');snow.className='tbrn-december-snow';snow.setAttribute('aria-hidden','true');snow.hidden=true;
 for(let i=0;i<25;i++){const f=document.createElement('i');f.style.setProperty('--x',((i*37)%100)+'%');f.style.setProperty('--size',(1+i%3)+'px');f.style.setProperty('--alpha',(.18+(i%6)*.065).toFixed(2));f.style.setProperty('--time',(10+i%9)+'s');f.style.setProperty('--delay',(-i*1.17)+'s');f.style.setProperty('--drift',((i%7-3)*18)+'px');snow.appendChild(f);}
 const grinch=document.createElement('button');grinch.type='button';grinch.className='tbrn-december-grinch';grinch.setAttribute('aria-label','Catch the Christmas Grinch');grinch.title='Catch the Christmas Grinch';grinch.hidden=true;
