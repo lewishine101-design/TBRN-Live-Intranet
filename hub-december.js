@@ -3,7 +3,7 @@
 'use strict';
 if(document.querySelector('.tbrn-december-snow'))return;
 if(!document.querySelector('link[href*="hub-december.css"]')){
- const link=document.createElement('link');link.rel='stylesheet';link.href='hub-december.css?v=20261130-8';document.head.appendChild(link);
+ const link=document.createElement('link');link.rel='stylesheet';link.href='hub-december.css?v=20261201-8';document.head.appendChild(link);
 }
 const snow=document.createElement('div');snow.className='tbrn-december-snow';snow.setAttribute('aria-hidden','true');snow.hidden=true;
 for(let i=0;i<38;i++){const f=document.createElement('i');f.style.setProperty('--x',((i*37)%100)+'%');f.style.setProperty('--size',(2+i%3)+'px');f.style.setProperty('--alpha',(.3+(i%6)*.1).toFixed(2));f.style.setProperty('--time',(10+i%9)+'s');f.style.setProperty('--delay',(-i*1.17)+'s');f.style.setProperty('--drift',((i%7-3)*18)+'px');snow.appendChild(f);}
@@ -38,7 +38,7 @@ document.body.append(snow,catcher,message);
 function sync(){
  queued=false;
  const home=document.getElementById('home'),welcome=document.getElementById('tbrnWelcome');
- const active=!!document.querySelector('.shell')&&!welcome;
+ const active=!!document.querySelector('.shell')&&!document.body.classList.contains('tbrn-welcome-open');
  const homeVisible=active&&!!home&&!home.classList.contains('hidden')&&getComputedStyle(home).display!=='none';
  document.body.classList.toggle('tbrn-december-theme',active);
  document.body.classList.toggle('tbrn-december-home',homeVisible);
@@ -49,6 +49,6 @@ function sync(){
  positionGrinch();
 }
 function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
-new MutationObserver(records=>{if(records.some(r=>r.type==='childList'||r.target.id==='home'||r.target.id==='tbrnWelcome'))schedule()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','style']});
+new MutationObserver(records=>{if(records.some(r=>r.type==='childList'||r.target.id==='home'||r.target.id==='tbrnWelcome'||r.target===document.body))schedule()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','style']});
 sync();
 })();

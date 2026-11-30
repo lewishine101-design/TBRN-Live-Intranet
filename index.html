@@ -2569,7 +2569,7 @@ body{background:linear-gradient(180deg,#f7fbf8,#eef6f1);color:var(--ink)}
 </style>
 
 <link rel="stylesheet" href="hub-modern.css?v=5">
-<link rel="stylesheet" href="hub-november.css?v=9">
+<link rel="stylesheet" href="hub-december.css?v=20261201-6">
 </head><body>
 <footer class="tbrn-dev-footer" aria-label="TBRN Live version"><span class="tbrn-dev-version" role="button" tabindex="0" title="TBRN Live version">TBRN Live • v3.0</span></footer>
 <button type="button" class="tbrn-achievement-button" id="tbrnAchievementButton">
@@ -2959,123 +2959,26 @@ function corruptedDirectoryName(value){
  const name=String(value||'').trim();
  return name.length>70||/\[threaded comment\]|check paragon|claims? per week|before allocating|your version of excel|learn more:/i.test(name);
 }
-const CONTRACTOR_BASELINE_REPAIR_KEY='tbrn-contractor-baseline-repair-20261119-v8-';
-const CONTRACTOR_BASELINE_FIELDS=['kind','name','region','postcode','notes','primary','secondary','phone','email','vat','badges'];
-function directoryValueEqual(a,b){return JSON.stringify(a??'')===JSON.stringify(b??'')}
+const directoryDisplayBaseline=new Map();
+// Directory reads must never rewrite shared records or infer identity from row position.
 function repairDirectoryEntries(x,saved){
- if(!Array.isArray(saved))return saved;
- const retainedSaved=saved.filter(entry=>!retiredDirectoryEntry(x.title,entry));
- const seeded=parseDirectoryEntries(x);
- const normal=value=>String(value||'').toLowerCase().replace(/[^a-z0-9@]+/g,'');
- const baselineRepairKey=CONTRACTOR_BASELINE_REPAIR_KEY+x.title.replace(/[^a-z0-9]+/gi,'-').toLowerCase();
- const baselineRepairNeeded=(x.title==='2. General'||x.title==='Emergency & Specialist')&&localStorage.getItem(baselineRepairKey)!=='complete';
- let changed=retainedSaved.length!==saved.length;
- const nameOccurrences=new Map();
- const countNames=list=>list.reduce((counts,item)=>{const key=normal(item?.name);if(key)counts.set(key,(counts.get(key)||0)+1);return counts},new Map());
- const savedNameCounts=countNames(retainedSaved),seededNameCounts=countNames(seeded);
- const repairByPosition=retainedSaved.length===seeded.length;
- if(x.title==='Emergency & Specialist'){
-  const penta=retainedSaved.find(entry=>['rskraw','pentaenvironmentalrskraw'].includes(normal(entry?.name)));
-  if(penta&&penta._pentaDetailsVersion!=='2026-11-19'){
-   Object.assign(penta,{
-    name:'Penta Environmental (RSK Raw)',
-    phone:'03451668491 / 03300026044',
-    email:'newinstructions@pentaenvironmental.co.uk; info@pentaenvironmental.co.uk',
-    notes:'Emergency contact / instructions to proceed: 0345 166 8491 - newinstructions@pentaenvironmental.co.uk. Non-emergency communications: 0330 002 6044 - info@pentaenvironmental.co.uk.',
-    _pentaDetailsVersion:'2026-11-19'
-   });
-   changed=true;
-  }
- }
- const positionalSeedCandidate=entryIndex=>{
-  if(repairByPosition)return seeded[entryIndex];
-  const anchor=direction=>{
-   for(let savedIndex=entryIndex+direction;savedIndex>=0&&savedIndex<retainedSaved.length;savedIndex+=direction){
-    const key=normal(retainedSaved[savedIndex]?.name);
-    if(!key||(savedNameCounts.get(key)||0)!==1||(seededNameCounts.get(key)||0)!==1)continue;
-    const seedIndex=seeded.findIndex(candidate=>normal(candidate.name)===key);
-    if(seedIndex>=0)return{savedIndex,seedIndex};
-   }
-   return null;
-  };
-  const previous=anchor(-1),next=anchor(1);
-  const fromPrevious=previous?previous.seedIndex+(entryIndex-previous.savedIndex):null;
-  const fromNext=next?next.seedIndex-(next.savedIndex-entryIndex):null;
-  const seedIndex=fromPrevious!==null&&fromPrevious===fromNext?fromPrevious:fromPrevious??fromNext;
-  return Number.isInteger(seedIndex)&&seedIndex>=0&&seedIndex<seeded.length?seeded[seedIndex]:null;
- };
- const repaired=retainedSaved.map((entry,entryIndex)=>{
-  if(!entry)return entry;
-  if(x.title==='3. Surveyors'){
-   const looksShifted=/@/.test(String(entry.primary||''))&&!/@/.test(String(entry.email||''))||/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i.test(String(entry.phone||'').trim());
-   if(looksShifted){
-    const identity=[entry.name,entry.company,entry.postcode].map(normal).filter(Boolean);
-    const match=seeded.find(candidate=>identity.includes(normal(candidate.name))||identity.includes(normal(candidate.company)));
-    if(match){changed=true;return {...entry,name:match.name,company:match.company,region:match.region,postcode:match.postcode,phone:match.phone,email:match.email,primary:match.primary,secondary:match.secondary,notes:match.notes}}
-   }
-  }
-  const postcode=normal(entry.postcode),phone=normal(entry.phone),email=normal(entry.email);
-  const entryName=normal(entry.name);
-  const occurrence=nameOccurrences.get(entryName)||0;
-  nameOccurrences.set(entryName,occurrence+1);
-  const sameName=entryName?seeded.filter(candidate=>normal(candidate.name)===entryName):[];
-  const nameOverDuplicated=entryName&&(savedNameCounts.get(entryName)||0)>(seededNameCounts.get(entryName)||0);
-  const match=nameOverDuplicated?positionalSeedCandidate(entryIndex):sameName.length>1?sameName[Math.min(occurrence,sameName.length-1)]:seeded.find(candidate=>(entryName&&normal(candidate.name)===entryName)||(postcode&&normal(candidate.postcode)===postcode)||(phone&&normal(candidate.phone)===phone)||(email&&normal(candidate.email)===email));
-  if(!match)return entry;
-  const duplicatedIdentityMismatch=nameOverDuplicated&&normal(match.name)!==entryName;
-  if(baselineRepairNeeded||duplicatedIdentityMismatch){
-   const restored={...entry};
-   CONTRACTOR_BASELINE_FIELDS.forEach(field=>{restored[field]=match[field]??''});
-   if(CONTRACTOR_BASELINE_FIELDS.some(field=>!directoryValueEqual(entry[field],restored[field]))){changed=true;return restored}
-  }
-  const currentName=normal(entry.name),seedName=normal(match.name);
-  const commentPrefixedName=seedName&&currentName!==seedName&&currentName.includes(seedName);
-  if(!corruptedDirectoryName(entry.name)&&!commentPrefixedName)return entry;
-  changed=true;
-  return {...entry,name:match.name,notes:entry.notes||match.notes};
- });
- if(changed){
-  localStorage.setItem(directoryKey(x.title),JSON.stringify(repaired));
-  if(baselineRepairNeeded)localStorage.setItem(baselineRepairKey,'complete');
- }
- return repaired;
+ return Array.isArray(saved)?saved.filter(entry=>entry&&typeof entry==='object'):saved;
 }
-function getEntries(x){const key=directoryKey(x.title);try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(Array.isArray(saved))return repairDirectoryEntries(x,saved)}catch(e){}const seeded=parseDirectoryEntries(x);localStorage.setItem(key,JSON.stringify(seeded));return seeded}
-function saveEntries(x,entries){localStorage.setItem(directoryKey(x.title),JSON.stringify(entries))}
-let contractorBaselineCloudRepairRunning=false;
-let contractorBaselineCloudRepairComplete=false;
-async function repairSharedContractorBaseline(){
- if(contractorBaselineCloudRepairRunning||contractorBaselineCloudRepairComplete||!window.firebase?.firestore)return;
- contractorBaselineCloudRepairRunning=true;
+function getEntries(x){
+ const key=directoryKey(x.title);
  try{
-  const updates={};
-  ['2. General','Emergency & Specialist'].forEach(title=>{
-   const record=DATA.find(item=>item.title===title);if(!record)return;
-   const key=directoryKey(title),before=localStorage.getItem(key);
-   getEntries(record);
-   const after=localStorage.getItem(key);
-   if(after!==before)updates[key]=after;
-   const marker=CONTRACTOR_BASELINE_REPAIR_KEY+title.replace(/[^a-z0-9]+/gi,'-').toLowerCase();
-   if(localStorage.getItem(marker)==='complete')updates[marker]='complete';
-  });
-  if(!Object.keys(updates).some(key=>key.startsWith('tbrn-directory-')))return;
-  if(!firebase.apps.length)return;
-  if(!firebase.auth().currentUser)await firebase.auth().signInAnonymously();
-  const ref=firebase.firestore().collection('tbrnSharedState').doc('state');
-  await firebase.firestore().runTransaction(async transaction=>{
-   const snapshot=await transaction.get(ref);
-   const values=snapshot.exists&&snapshot.data()?.values&&typeof snapshot.data().values==='object'?{...snapshot.data().values}:{};
-   Object.assign(values,updates);
-   transaction.set(ref,{values,contractorBaselineRestoredAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
-  });
-  contractorBaselineCloudRepairComplete=true;
-  window.dispatchEvent(new CustomEvent('tbrn:contractor-baseline-restored'));
- }catch(error){console.warn('Contractor baseline cloud recovery pending',error)}
- finally{contractorBaselineCloudRepairRunning=false}
+  const saved=JSON.parse(localStorage.getItem(key)||'null');
+  if(Array.isArray(saved))return repairDirectoryEntries(x,saved);
+ }catch(e){console.warn('Directory cache could not be read',x.title)}
+ // The embedded baseline is display-only until a confirmed live record is available.
+ if(!directoryDisplayBaseline.has(key))directoryDisplayBaseline.set(key,parseDirectoryEntries(x));
+ return JSON.parse(JSON.stringify(directoryDisplayBaseline.get(key)));
 }
-window.addEventListener('tbrn:cloud-data-updated',repairSharedContractorBaseline);
-window.setTimeout(repairSharedContractorBaseline,2500);
-window.setTimeout(repairSharedContractorBaseline,6000);
+function saveEntries(x,entries){
+ if(!Array.isArray(entries))throw new Error('Invalid directory data');
+ if(!window.__tbrnSharedStateReady||!window.__tbrnSharedDirectoryKeys?.has(directoryKey(x.title))){alert('Live contractor data is not confirmed yet. No changes were saved. Please wait for the live connection.');throw new Error('Directory save paused until live data is confirmed');}
+ localStorage.setItem(directoryKey(x.title),JSON.stringify(entries));
+}
 const adminView=document.createElement('section');adminView.id='adminView';adminView.className='hidden';adminView.innerHTML='<div class="pagehead"><div class="bigicon">⚙</div><div><h2>Administration</h2><p>Manage live contractor, specialist and surveyor directories.</p></div><div class="head-actions"><div id="adminState" class="admin-state off">Admin mode off</div><button id="adminToggle" class="action primary">Turn on</button></div></div><div id="adminContent"></div>';document.querySelector('.content').appendChild(adminView);
 const adminModal=document.createElement('div');adminModal.className='admin-modal';adminModal.id='adminModal';adminModal.innerHTML='<div class="admin-modal-card"><div class="admin-modal-head"><h3 id="adminModalTitle">Administration</h3><button class="admin-modal-close" onclick="closeAdminModal()">×</button></div><div class="admin-modal-body" id="adminModalBody"></div><div class="admin-modal-foot" id="adminModalFoot"></div></div>';document.body.appendChild(adminModal);
 const oldHideAll=hideAll;hideAll=function(){oldHideAll();$('adminView').classList.add('hidden')};
@@ -8103,6 +8006,8 @@ function renderEntryBadgeRows(badges){
   let lastRemoteJson='';
   let db=null;
   let stateRef=null;
+  window.__tbrnSharedStateReady=false;
+  window.__tbrnSharedDirectoryKeys=new Set();
   const nativeSetItem=Storage.prototype.setItem;
   const nativeRemoveItem=Storage.prototype.removeItem;
 
@@ -8238,18 +8143,28 @@ function renderEntryBadgeRows(badges){
       await firebase.auth().signInAnonymously();
       db=firebase.firestore();
       stateRef=db.collection('tbrnSharedState').doc('state');
-      stateRef.onSnapshot(async snapshot=>{
+      stateRef.onSnapshot({includeMetadataChanges:true},async snapshot=>{
+        if(snapshot.metadata.fromCache){ready=false;window.__tbrnSharedStateReady=false;status('Live data not yet confirmed','busy');return;}
         if(!snapshot.exists){
-          ready=true;
-          if(adminIsActive())await stateRef.set({values:collectShared(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
-          status('Live data connected','ok');
+          ready=false;
+          window.__tbrnSharedStateReady=false;
+          status('Live data missing — writes paused','error');
           return;
         }
         const values=extractValues(snapshot.data());
-        if(values)applyRemote(values);
-        ready=true;
-        status('Live data connected','ok');
-      },error=>{console.error('TBRN live listener failed',error);ready=true;status('Live connection failed','error')});
+        if(values){
+          window.__tbrnSharedDirectoryKeys=new Set(Object.keys(values).filter(key=>{
+            if(!key.startsWith('tbrn-directory-'))return false;
+            try{return Array.isArray(JSON.parse(values[key]))}catch(e){return false}
+          }));
+          ready=true;
+          window.__tbrnSharedStateReady=true;
+          applyRemote(values);
+        }
+        ready=!!values;
+        window.__tbrnSharedStateReady=ready;
+        status(ready?'Live data connected':'Live data missing — writes paused',ready?'ok':'error');
+      },error=>{console.error('TBRN live listener failed',error);ready=false;window.__tbrnSharedStateReady=false;status('Live connection failed','error')});
     }catch(error){console.error('TBRN Firebase startup failed',error);ready=true;status('Firebase sign-in failed','error')}
   }
 
@@ -9769,19 +9684,14 @@ body.tbrn-dev-reordering .resource-admin-actions,body.tbrn-dev-reordering .resou
           await firebase.firestore().runTransaction(async transaction=>{
             const snapshot=await transaction.get(ref);
             const data=snapshot.exists?snapshot.data()||{}:{};
-            const values=data.values&&typeof data.values==='object'
-              ?Object.assign({},data.values)
-              :{};
+            if(!snapshot.exists||!data.values||typeof data.values!=='object')throw new Error('Live shared state not available');
+            const updates=['adminDataUpdatedAt',firebase.firestore.FieldValue.serverTimestamp()];
             batch.forEach((value,key)=>{
-              if(value===null)delete values[key];
-              else values[key]=value;
+              updates.push(new firebase.firestore.FieldPath('values',key),value===null?firebase.firestore.FieldValue.delete():value);
             });
-            transaction.set(ref,{
-              values,
-              adminDataUpdatedAt:firebase.firestore.FieldValue.serverTimestamp()
-            },{merge:true});
+            transaction.update(ref,...updates);
           });
-          clearTimeout(retryTimer);
+          clearTimeout(retryTimer);retryTimer=null;
           status('All changes saved live','ok',false);
           window.dispatchEvent(new CustomEvent('tbrn:admin-cloud-saved',{
             detail:{keys:[...batch.keys()]}
@@ -9805,13 +9715,15 @@ body.tbrn-dev-reordering .resource-admin-actions,body.tbrn-dev-reordering .resou
   }
 
   Storage.prototype.setItem=function(key,value){
+    const previous=this===localStorage?this.getItem(String(key)):null;
     nativeSet.call(this,key,value);
-    if(this===localStorage)queue(key,value);
+    if(this===localStorage&&previous!==String(value))queue(key,value);
   };
 
   Storage.prototype.removeItem=function(key){
+    const existed=this===localStorage&&this.getItem(String(key))!==null;
     nativeRemove.call(this,key);
-    if(this===localStorage)queue(key,null);
+    if(existed)queue(key,null);
   };
 
   window.addEventListener('beforeunload',event=>{
@@ -11041,8 +10953,8 @@ body.tbrn-dev-reordering .resource-admin-actions,body.tbrn-dev-reordering .resou
 <script src="hub-modern.js?v=5"></script>
 <script src="hub-notifications.js?v=7"></script>
 <script src="hub-call-summary.js?v=4"></script>
-<script src="hub-refresh-guard.js?v=1"></script>
-<script src="hub-december.js?v=20261201"></script>
+<script src="hub-refresh-guard.js?v=2"></script>
+<script src="hub-december.js?v=20261201-6"></script>
 
 
 <script id="tbrn-contractor-status-identity-guard">

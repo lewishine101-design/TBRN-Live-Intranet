@@ -40,7 +40,7 @@
     const focused=document.activeElement;
     const typing=focused&&(focused.matches?.('input,textarea,select')||focused.isContentEditable);
     const openEditor=document.querySelector('.admin-modal.open,.modal.open,[role="dialog"].open,.hub-notification-manager.is-open');
-    return !!(typing||openEditor||document.body.classList.contains('tbrn-dev-editing')||document.body.classList.contains('tbrn-dev-reordering'));
+    return !!(window.__tbrnPendingAdminKeys?.size||typing||openEditor||document.body.classList.contains('tbrn-dev-editing')||document.body.classList.contains('tbrn-dev-reordering'));
   }
 
   function applyUpdate(){
