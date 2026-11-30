@@ -2,8 +2,8 @@
 body.tbrn-modern-hub.tbrn-december-theme{background:#062b32}
 body.tbrn-modern-hub.tbrn-december-theme .shell{background:#062b32}
 body.tbrn-modern-hub.tbrn-december-theme .main{background:radial-gradient(ellipse at 55% 15%,#15434a 0%,#06282f 66%,#163e46 100%);position:relative}
-body.tbrn-modern-hub.tbrn-december-theme .main::before{content:"";position:fixed;inset:0 0 0 238px;pointer-events:none;background:url("assets/december/winter-village.webp") center bottom/cover no-repeat;opacity:1}
-body.tbrn-modern-hub.tbrn-december-theme .main::after{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,#031a2100,#031a2100 85%,#031a2115);opacity:.65}
+body.tbrn-modern-hub.tbrn-december-theme .main::before{content:"";position:fixed;inset:80px 0 0 238px;pointer-events:none;background:url("assets/december/winter-village.webp") center bottom/100% 100% no-repeat;opacity:1}
+body.tbrn-modern-hub.tbrn-december-theme .main::after{content:"";position:fixed;inset:0;pointer-events:none;background:transparent;opacity:0}
 body.tbrn-modern-hub.tbrn-december-theme .sidebar{background:linear-gradient(150deg,#062c33,#04242b);border-right-color:#9a865a77}
 body.tbrn-modern-hub.tbrn-december-theme .nav button.active,body.tbrn-modern-hub.tbrn-december-theme .nav button:hover{background:linear-gradient(90deg,#bd873c40,#fff1);box-shadow:inset 3px 0 #efc36c;color:#fff}
 body.tbrn-modern-hub.tbrn-december-theme .nav button .ico{color:#ffdc9e;background:#e7bd7620}
@@ -26,7 +26,7 @@ body.tbrn-modern-hub.tbrn-december-theme :is(#categories .catcard,.modern-quick-
 body.tbrn-modern-hub.tbrn-december-theme #categories .catcard:hover{background:#fffaf2;border-color:#e6ad62;box-shadow:0 0 0 2px #e2b96b55,0 15px 28px #001b2477}
 body.tbrn-modern-hub.tbrn-december-theme #categories .cat-icon{color:#8b462c;background:linear-gradient(145deg,#fff3df,#ffe1b9);border-color:#edc28c}
 body.tbrn-modern-hub.tbrn-december-theme .modern-status-live{background:#ffe7c8;color:#693b27}
-.tbrn-december-snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.tbrn-december-snow{position:fixed;inset:80px 0 0 238px;pointer-events:none;overflow:hidden;z-index:1;background:transparent!important;box-shadow:none!important}
 .tbrn-december-snow[hidden],.tbrn-december-catcher[hidden],.tbrn-december-grinch[hidden],.tbrn-december-message[hidden]{display:none!important}
 .tbrn-december-snow i{position:absolute;top:-12px;left:var(--x);height:var(--size);width:var(--size);background:white;border-radius:50%;opacity:var(--alpha);animation:tbrnDecemberFall var(--time) var(--delay) linear infinite}
 @keyframes tbrnDecemberFall{to{transform:translate3d(var(--drift),105vh,0)}}
@@ -37,7 +37,7 @@ body.tbrn-modern-hub.tbrn-december-theme .modern-status-live{background:#ffe7c8;
 .tbrn-december-message{position:fixed;bottom:112px;left:18px;max-width:200px;z-index:149999;border:1px solid #d8ad67;border-radius:12px;background:#fff7e4;color:#203f32;padding:10px;font:700 12px system-ui}
 body.tbrn-modern-hub.tbrn-december-theme #home{position:relative}
 @media(max-width:1200px){body.tbrn-modern-hub.tbrn-december-theme .content{padding-inline:40px}.tbrn-december-grinch{width:76px;height:86px;right:auto}}
-@media(max-width:760px){body.tbrn-modern-hub.tbrn-december-theme .main::before{inset:0;opacity:.35}body.tbrn-modern-hub.tbrn-december-theme .content{padding-inline:18px}.tbrn-december-grinch{right:auto;width:36px;height:40px}.tbrn-december-catcher{left:12px}}
+@media(max-width:760px){body.tbrn-modern-hub.tbrn-december-theme .main::before{inset:68px 0 0;opacity:1}body.tbrn-modern-hub.tbrn-december-theme .content{padding-inline:18px}.tbrn-december-grinch{right:auto;width:36px;height:40px}.tbrn-december-catcher{left:12px}}
 @media(prefers-reduced-motion:reduce){.tbrn-december-snow{display:none!important}.tbrn-december-grinch{transition:none}}
 
 /* Rich, rounded snow is deliberately kept outside card hit areas. */
@@ -87,3 +87,5 @@ body.tbrn-modern-hub.tbrn-december-theme #categories .catcard.tbrn-grinch-anchor
  color:#fff9e9;box-shadow:0 12px 35px #00151c88;font:700 14px/1.55 system-ui,sans-serif;
  text-align:center;pointer-events:none;border-radius:15px;
 }
+
+@media(max-width:760px){.tbrn-december-snow{inset:68px 0 0}}
